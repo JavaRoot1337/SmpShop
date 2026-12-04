@@ -1,0 +1,1 @@
+update smpshop version in russian api

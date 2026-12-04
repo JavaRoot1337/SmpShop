@@ -1,0 +1,13 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+index 24bc5b2..90dddb4 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -4,7 +4,7 @@ plugins {
+ }
+ 
+ group = "ru.javaroot.smpshop"
+-version = "2.0.1"
++version = "2.0.2"
+ 
+ val targetJava = 21
+ val paperApiVersion = property("paperApiVersion").toString()

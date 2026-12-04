@@ -1,0 +1,1 @@
+release removal lock after global shop removal

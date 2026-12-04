@@ -1,0 +1,36 @@
+diff --git a/src/main/java/ru/javaroot/smpshop/gui/BalGui.java b/src/main/java/ru/javaroot/smpshop/gui/BalGui.java
+index 5625a8f..c2bfede 100644
+--- a/src/main/java/ru/javaroot/smpshop/gui/BalGui.java
++++ b/src/main/java/ru/javaroot/smpshop/gui/BalGui.java
+@@ -167,6 +167,7 @@ public final class BalGui implements Listener {
+             closing.add(playerId);
+             Player p = Bukkit.getPlayer(playerId);
+             if (p == null || !p.isOnline()) {
++                capture(sess);
+                 futures.add(settleAndUnlock(sess, null));
+                 continue;
+             }
+@@ -182,7 +183,10 @@ public final class BalGui implements Listener {
+             if (exec.ownsEntity(p)) {
+                 task.run();
+             } else {
+-                exec.entity(p, task, () -> settleAndUnlock(sess, null).whenComplete((ignored, err) -> complete(done, err)));
++                exec.entity(p, task, () -> {
++                    capture(sess);
++                    settleAndUnlock(sess, null).whenComplete((ignored, err) -> complete(done, err));
++                });
+             }
+         }
+         return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
+@@ -296,7 +300,10 @@ public final class BalGui implements Listener {
+             return CompletableFuture.completedFuture(null);
+         }
+         if (p == null) {
+-            return CompletableFuture.failedFuture(new IllegalStateException("Игрок недоступен для возврата"));
++            if (!items.isEmpty()) {
++                log.warning("Не удалось вернуть " + items.size() + " невалидных предметов при выключении");
++            }
++            return CompletableFuture.completedFuture(null);
+         }
+         CompletableFuture<Void> ret = new CompletableFuture<>();
+         if (exec.entity(p, () -> {

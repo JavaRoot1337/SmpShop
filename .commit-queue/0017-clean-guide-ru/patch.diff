@@ -1,0 +1,81 @@
+diff --git a/guideru.md b/guideru.md
+index c6b8e12..67a66ea 100644
+--- a/guideru.md
++++ b/guideru.md
+@@ -1,6 +1,6 @@
+ # Руководство SmpShop
+ 
+-Подробное описание механики, команд, прав, конфигурации и хранения данных для `SmpShop 2.0.1`.
++Подробное описание механики, команд, прав, конфигурации и хранения данных для `SmpShop 2.0.2`.
+ 
+ ## Навигация
+ 
+@@ -27,13 +27,13 @@
+ Правила:
+ - Цена задаётся за один занятый слот сундука (весь стек в слоте).
+ - Двойной сундук регистрируется как один магазин.
+-- Диапазон цен по умолчанию: `1` – `2304` (`shop.min-price`, `shop.max-price`).
+-- Лимит магазинов по умолчанию: `10` (`shop.max-per-player`), с правом `smpshop.plus` — `50` (`shop.plus-max-per-player`).
++- Диапазон цен по умолчанию: `1` - `2304` (`shop.min-price`, `shop.max-price`).
++- Лимит магазинов по умолчанию: `10` (`shop.max-per-player`), с правом `smpshop.plus` - `50` (`shop.plus-max-per-player`).
+ 
+ ### Покупка
+ 
+ 1. Нажмите ПКМ по чужому магазину.
+-2. Пустые слоты сундука служат слотами оплаты, занятые — витриной товаров.
++2. Пустые слоты сундука служат слотами оплаты, занятые - витриной товаров.
+ 3. Положите `DIAMOND_ORE` или `DEEPSLATE_DIAMOND_ORE` в пустые слоты (ЛКМ/ПКМ, Shift-клик или перетаскивание).
+ 4. Нажмите ЛКМ по нужному товару и переложите его в пустой слот своего инвентаря.
+ 
+@@ -73,7 +73,7 @@
+ 1. Выполните `/smpshop delete` (свой магазин) или `/smpshop remove` (любой магазин, право `smpshop.admin.remove`).
+ 2. Нажмите ПКМ по нужному сундуку.
+ 
+-Удаляется только регистрация магазина — сундук и предметы остаются на месте. Удаление запрещено, пока в магазине идёт покупка (`shop-busy`).
++Удаляется только регистрация магазина - сундук и предметы остаются на месте. Удаление запрещено, пока в магазине идёт покупка (`shop-busy`).
+ 
+ ## Команды
+ 
+@@ -110,15 +110,15 @@
+ 
+ ### `config.yml`
+ 
+-- `shop` — `min-price`, `max-price`, `max-per-player`, `plus-max-per-player`, `menu-size` (`36` или `54`), `allowed-menu-sizes`, `pending-placement-timeout-seconds`
+-- `storage` — `sqlite-file`, `transaction-timeout-seconds`, `shutdown-timeout-seconds`
+-- `sounds.seller-sale` / `sounds.buyer-purchase` — `enabled`, `sound`, `volume`, `pitch`
+-- `notifications` — `offline-enabled`, `join-message-enabled`
+-- `integrations.http` — `max-concurrent`, `connect-timeout-seconds`, `request-timeout-seconds`, `response-limit-bytes`
+-- `integrations.telegram` — `enabled`, `bot-token`, `poll-interval-seconds`, `poll-long-poll-seconds`, `link-code-timeout-seconds`, `api-base-url`, `referral-bot`, `user-bot`
+-- `integrations.discord` — `enabled`
++- `shop` - `min-price`, `max-price`, `max-per-player`, `plus-max-per-player`, `menu-size` (`36` или `54`), `allowed-menu-sizes`, `pending-placement-timeout-seconds`
++- `storage` - `sqlite-file`, `transaction-timeout-seconds`, `shutdown-timeout-seconds`
++- `sounds.seller-sale` / `sounds.buyer-purchase` - `enabled`, `sound`, `volume`, `pitch`
++- `notifications` - `offline-enabled`, `join-message-enabled`
++- `integrations.http` - `max-concurrent`, `connect-timeout-seconds`, `request-timeout-seconds`, `response-limit-bytes`
++- `integrations.telegram` - `enabled`, `bot-token`, `poll-interval-seconds`, `poll-long-poll-seconds`, `link-code-timeout-seconds`, `api-base-url`, `referral-bot`, `user-bot`
++- `integrations.discord` - `enabled`
+ 
+-При `/smpshop reload` новый конфиг сначала валидируется — при ошибке остаются предыдущие рабочие настройки.
++При `/smpshop reload` новый конфиг сначала валидируется - при ошибке остаются предыдущие рабочие настройки.
+ 
+ ### `messages.yml`
+ 
+@@ -153,12 +153,12 @@
+ ## Хранение данных
+ 
+ `plugins/SmpShop/shops.db` (SQLite WAL) хранит таблицы:
+-- `shops` — магазины и статистика продаж
+-- `balances` и `balance_ledger` — балансы руды и идемпотентный журнал API
+-- `transactions` и `item_recovery` — состояния сделок (`PREPARED`, `COMPLETED`, `DELIVERED`, `ROLLED_BACK`) и возврат предметов
+-- `notifications` — отложенные уведомления офлайн-продавцам
+-- `social_links` и `link_codes` — привязки Telegram
+-- `discord_webhooks` — Discord webhook игроков
++- `shops` - магазины и статистика продаж
++- `balances` и `balance_ledger` - балансы руды и идемпотентный журнал API
++- `transactions` и `item_recovery` - состояния сделок (`PREPARED`, `COMPLETED`, `DELIVERED`, `ROLLED_BACK`) и возврат предметов
++- `notifications` - отложенные уведомления офлайн-продавцам
++- `social_links` и `link_codes` - привязки Telegram
++- `discord_webhooks` - Discord webhook игроков
+ 
+ ---
+ 

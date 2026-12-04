@@ -1,0 +1,1 @@
+persist escrowed state before taking chest item

@@ -1,0 +1,89 @@
+diff --git a/src/main/java/ru/javaroot/smpshop/trade/TradePurchSvc.java b/src/main/java/ru/javaroot/smpshop/trade/TradePurchSvc.java
+index c11e9aa..4a34db7 100644
+--- a/src/main/java/ru/javaroot/smpshop/trade/TradePurchSvc.java
++++ b/src/main/java/ru/javaroot/smpshop/trade/TradePurchSvc.java
+@@ -18,11 +18,13 @@ import ru.javaroot.api.event.ShopPurchaseCompletedEvent;
+ import ru.javaroot.api.event.ShopPurchasePrepareEvent;
+ import ru.javaroot.api.event.ShopTransactionRolledBackEvent;
+ import ru.javaroot.smpshop.cfg.CfgLoad;
++import ru.javaroot.smpshop.db.BalRepo;
+ import ru.javaroot.smpshop.db.TxRepo;
+ import ru.javaroot.smpshop.hook.HookHub;
+ import ru.javaroot.smpshop.notify.NotifySvc;
+ import ru.javaroot.smpshop.plat.Exec;
+ import ru.javaroot.smpshop.plat.SoundSvc;
++import ru.javaroot.smpshop.shop.CurType;
+ import ru.javaroot.smpshop.shop.SaleLog;
+ import ru.javaroot.smpshop.shop.Shop;
+ import ru.javaroot.smpshop.shop.ShopMgr;
+@@ -39,6 +41,7 @@ final class TradePurchSvc {
+     private final Logger log;
+     private final ShopMgr shops;
+     private final TxRepo txRepo;
++    private final BalRepo balances;
+     private final HookHub hooks;
+     private final NotifySvc notify;
+     private final SoundSvc sounds;
+@@ -49,12 +52,13 @@ final class TradePurchSvc {
+     private final TradeDelivSvc delivSvc;
+     private final Gson gson = new Gson();
+ 
+-    TradePurchSvc(Logger log, ShopMgr shops, TxRepo txRepo, HookHub hooks, NotifySvc notify,
++    TradePurchSvc(Logger log, ShopMgr shops, TxRepo txRepo, BalRepo balances, HookHub hooks, NotifySvc notify,
+                   SoundSvc sounds, CfgLoad cfgLoad, Exec exec, TradeStore store,
+                   TradePaySvc paySvc, TradeDelivSvc delivSvc) {
+         this.log = log;
+         this.shops = shops;
+         this.txRepo = txRepo;
++        this.balances = balances;
+         this.hooks = hooks;
+         this.notify = notify;
+         this.sounds = sounds;
+@@ -167,7 +171,6 @@ final class TradePurchSvc {
+             cfgLoad.msg().send(p, "purchase-insufficient");
+             return;
+         }
+-        sess.purchasePending = true;
+         sess.txId = txId;
+         sess.pendingSlot = slot;
+         sess.pendingProduct = product.clone();
+@@ -177,6 +180,7 @@ final class TradePurchSvc {
+         sess.productPlaced = false;
+         sess.destinationSlot = -1;
+         sess.escrowed = false;
++        sess.purchasePending = true;
+         sess.getInventory().setItem(slot, null);
+         p.getOpenInventory().setCursor(delivSvc.deliveryItem(product, TradeMarkers.pending(txId)));
+ 
+@@ -235,11 +239,26 @@ final class TradePurchSvc {
+         }
+         paySvc.takePayment(sess, pay.buyer());
+         sess.escrowed = true;
+-        if (exec.region(sess.loc, () -> takePhysicalAndComplete(p, sess, shop, slot, product, txId, pay, adj))
+-                != Exec.Result.SCHEDULED) {
+-            restoreFailed(p, sess, shop, product, txId, slot, false,
+-                    new IllegalStateException("Регион магазина недоступен"));
+-        }
++        txRepo.markEscrowed(txId.toString(), p.getUniqueId()).whenComplete((marked, err) -> {
++            if (err != null || !Boolean.TRUE.equals(marked)) {
++                Throwable cause = err != null ? err : new IllegalStateException("Сделка недоступна для списания оплаты");
++                exec.entity(p, () -> {
++                    paySvc.givePayment(p, pay.buyer());
++                    restoreFailed(p, sess, shop, product, txId, slot, false, cause);
++                }, () -> {
++                    for (Map.Entry<CurType, Long> entry : pay.buyer().entrySet()) {
++                        balances.deposit(p.getUniqueId(), entry.getKey(), entry.getValue());
++                    }
++                    restoreFailed(p, sess, shop, product, txId, slot, false, cause);
++                });
++                return;
++            }
++            if (exec.region(sess.loc, () -> takePhysicalAndComplete(p, sess, shop, slot, product, txId, pay, adj))
++                    != Exec.Result.SCHEDULED) {
++                restoreFailed(p, sess, shop, product, txId, slot, false,
++                        new IllegalStateException("Регион магазина недоступен"));
++            }
++        });
+     }
+ 
+     private void takePhysicalAndComplete(Player p, TradeSess sess, Shop shop, int slot, ItemStack product,
