@@ -161,7 +161,13 @@ public final class ListGui implements Listener {
             return fut;
         }
         Location loc = new Location(w, shop.x1(), shop.y1(), shop.z1());
-        if (exec.region(loc, () -> fut.complete(createIcon(shop, loc))) != Exec.Result.SCHEDULED) {
+        if (exec.region(loc, () -> {
+            try {
+                fut.complete(createIcon(shop, loc));
+            } catch (RuntimeException ex) {
+                fut.complete(new ItemStack(Material.BARRIER));
+            }
+        }) != Exec.Result.SCHEDULED) {
             fut.complete(new ItemStack(Material.BARRIER));
         }
         return fut;

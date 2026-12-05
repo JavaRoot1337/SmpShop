@@ -1,1 +1,0 @@
-add barrier fallback for shop list icons
