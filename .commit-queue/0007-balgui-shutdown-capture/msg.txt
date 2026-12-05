@@ -1,1 +1,0 @@
-capture balance gui pages on shutdown
