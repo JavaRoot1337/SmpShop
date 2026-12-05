@@ -23,15 +23,15 @@ final class TradeSess extends MenuHolder {
     final Set<Integer> paymentSlots = new HashSet<>();
     final Location loc;
     volatile boolean purchasePending;
-    ItemStack pendingProduct;
-    int pendingSlot = -1;
-    TradePaySvc.Payment payment;
-    List<PurchaseAdjustment> adjustments = List.of();
-    boolean prepared;
-    boolean productPlaced;
-    int destinationSlot = -1;
+    volatile ItemStack pendingProduct;
+    volatile int pendingSlot = -1;
+    volatile TradePaySvc.Payment payment;
+    volatile List<PurchaseAdjustment> adjustments = List.of();
+    volatile boolean prepared;
+    volatile boolean productPlaced;
+    volatile int destinationSlot = -1;
     volatile boolean escrowed;
-    UUID txId;
+    volatile UUID txId;
 
     TradeSess(Shop shop, Inventory physical, Component title, Location loc) {
         this.shop = shop;

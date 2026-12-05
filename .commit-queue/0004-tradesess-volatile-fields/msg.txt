@@ -1,1 +1,0 @@
-mark pending trade session fields volatile
