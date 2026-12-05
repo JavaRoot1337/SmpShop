@@ -58,7 +58,7 @@ public final class HttpCli implements AutoCloseable {
 
     @Override
     public void close() {
-        client.close();
+        client.shutdownNow();
     }
 
     public record Resp(int status, String body) {
