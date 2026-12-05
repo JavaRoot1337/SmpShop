@@ -68,7 +68,7 @@ public final class TradeSvc {
         this.cfgLoad = cfgLoad;
         this.exec = exec;
         this.delivSvc = new TradeDelivSvc(plug, shops, txRepo, exec, store);
-        this.purchSvc = new TradePurchSvc(log, shops, txRepo, hooks, notify, sounds, cfgLoad, exec,
+        this.purchSvc = new TradePurchSvc(log, shops, txRepo, balances, hooks, notify, sounds, cfgLoad, exec,
                 store, paySvc, delivSvc);
     }
 
