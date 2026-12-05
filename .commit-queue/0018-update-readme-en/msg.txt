@@ -1,1 +1,0 @@
-update english readme and remove dashes

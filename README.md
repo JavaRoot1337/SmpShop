@@ -1,13 +1,13 @@
 # SmpShop
 
-Chest-based player shops for Paper and Folia `1.21–26.3`.
+Chest-based player shops for Paper and Folia `1.21-26.3`.
 
 ## Compatibility
 
 | Parameter | Value |
 | --- | --- |
 | Core | Paper, Folia (`folia-supported: true` in `paper-plugin.yml`) |
-| Minecraft | `1.21 – 26.3` |
+| Minecraft | `1.21 - 26.3` |
 | Java | `21+` |
 
 ## Build
@@ -16,7 +16,7 @@ Chest-based player shops for Paper and Folia `1.21–26.3`.
 gradle clean check build
 ```
 
-Output JAR: `build/libs/SmpShop-2.0.1.jar`.
+Output JAR: `build/libs/SmpShop-2.0.2.jar`.
 
 ## Currency
 
@@ -54,13 +54,14 @@ Main command: `/smpshop` (alias: `/shop`). Player-only except `/smpshop reload`.
 ## Configuration & storage
 
 Files in `plugins/SmpShop/`:
-- `config.yml` — price bounds (`shop.min-price`–`max-price`), player limits, menu size (`36`/`54`), SQLite settings, sounds, offline join notifications, Telegram/Discord integration settings
-- `messages.yml` — in-game messages, GUI labels, Telegram/Discord templates, item names (`&` and `&#FFFFFF` colors, `%var%` placeholders)
-- `shops.db` — SQLite WAL database (`shops`, `balances`, `transactions`, `item_recovery`, `notifications`, `social_links`, `link_codes`, `discord_webhooks`)
+- `config.yml` - price bounds (`shop.min-price`-`max-price`), player limits, menu size (`36`/`54`), SQLite settings, sounds, offline join notifications, Telegram/Discord integration settings
+- `messages.yml` - in-game messages, GUI labels, Telegram/Discord templates, item names (`&` and `&#FFFFFF` colors, `%var%` placeholders)
+- `shops.db` - SQLite WAL database (`shops`, `balances`, `transactions`, `item_recovery`, `notifications`, `social_links`, `link_codes`, `discord_webhooks`)
 
 ## Documentation
 
-- [Usage guide](guide.md) — mechanics, protection, balance, commands, config, storage
-- [API guide](api.md) — Java API, events, threading contract
+- [Usage guide](guide.md) - mechanics, protection, balance, commands, config, storage
+- [API guide](api.md) - Java API, events, threading contract
+- [Changelog](CHANGELOG.md)
 
 [Русская документация](READMERU.md)
