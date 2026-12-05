@@ -8,7 +8,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 final class DbMig {
-    private static final int LATEST = 11;
+    private static final int LATEST = 12;
 
     void apply(Connection c, Path dbFile) throws SQLException {
         try (Statement st = c.createStatement()) {
@@ -96,6 +96,7 @@ final class DbMig {
                     st.executeUpdate("UPDATE transactions SET state = 'DELIVERED', delivered_at = COALESCE(completed_at, created_at) WHERE state = 'COMPLETED' AND item_snapshot IS NULL");
                     st.executeUpdate("UPDATE transactions SET state = 'ROLLED_BACK', rolled_back_at = created_at WHERE state = 'PREPARED' AND (transaction_key IS NULL OR item_snapshot IS NULL)");
                 }
+                case 12 -> st.executeUpdate("ALTER TABLE transactions ADD COLUMN escrowed INTEGER NOT NULL DEFAULT 0");
                 default -> throw new SQLException("Неизвестная миграция БД: " + version);
             }
         }
