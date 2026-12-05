@@ -1,6 +1,6 @@
 # SmpShop Guide
 
-Full usage, mechanics, commands, configuration, and storage reference for `SmpShop 2.0.1`.
+Full usage, mechanics, commands, configuration, and storage reference for `SmpShop 2.0.2`.
 
 ## Navigation
 
@@ -27,7 +27,7 @@ Both ores count as one currency (`АР`) and can be mixed in a single payment. O
 Rules:
 - Price applies per occupied chest slot (the entire stack in that slot).
 - Double chests register as one shop.
-- Default price range: `1` – `2304` (`shop.min-price`, `shop.max-price`).
+- Default price range: `1` - `2304` (`shop.min-price`, `shop.max-price`).
 - Default player limit: `10` (`shop.max-per-player`), `50` with `smpshop.plus` (`shop.plus-max-per-player`).
 
 ### Buying
@@ -66,7 +66,7 @@ Registered shop chests are protected against:
 `/smpshop list` (or `/smpshop list <player>` with `smpshop.admin.list`) opens a paginated menu (`36` or `54` slots via `shop.menu-size`):
 - card icon shows the most common non-currency material in the chest (`BARRIER` if empty or missing);
 - displays shop ID, owner name, coordinates (`x y z`), total earned `АР`, total items sold, and slot price;
-- informational only — does not teleport or open chests remotely.
+- informational only - does not teleport or open chests remotely.
 
 ### Removing a shop
 
@@ -110,13 +110,13 @@ All files are in `plugins/SmpShop/`.
 
 ### `config.yml`
 
-- `shop` — `min-price`, `max-price`, `max-per-player`, `plus-max-per-player`, `menu-size` (`36` or `54`), `allowed-menu-sizes`, `pending-placement-timeout-seconds`
-- `storage` — `sqlite-file`, `transaction-timeout-seconds`, `shutdown-timeout-seconds`
-- `sounds.seller-sale` / `sounds.buyer-purchase` — `enabled`, `sound`, `volume`, `pitch`
-- `notifications` — `offline-enabled`, `join-message-enabled`
-- `integrations.http` — `max-concurrent`, `connect-timeout-seconds`, `request-timeout-seconds`, `response-limit-bytes`
-- `integrations.telegram` — `enabled`, `bot-token`, `poll-interval-seconds`, `poll-long-poll-seconds`, `link-code-timeout-seconds`, `api-base-url`, `referral-bot`, `user-bot`
-- `integrations.discord` — `enabled`
+- `shop` - `min-price`, `max-price`, `max-per-player`, `plus-max-per-player`, `menu-size` (`36` or `54`), `allowed-menu-sizes`, `pending-placement-timeout-seconds`
+- `storage` - `sqlite-file`, `transaction-timeout-seconds`, `shutdown-timeout-seconds`
+- `sounds.seller-sale` / `sounds.buyer-purchase` - `enabled`, `sound`, `volume`, `pitch`
+- `notifications` - `offline-enabled`, `join-message-enabled`
+- `integrations.http` - `max-concurrent`, `connect-timeout-seconds`, `request-timeout-seconds`, `response-limit-bytes`
+- `integrations.telegram` - `enabled`, `bot-token`, `poll-interval-seconds`, `poll-long-poll-seconds`, `link-code-timeout-seconds`, `api-base-url`, `referral-bot`, `user-bot`
+- `integrations.discord` - `enabled`
 
 `/smpshop reload` validates YAML before applying changes; invalid configs keep previous active settings.
 
@@ -153,12 +153,12 @@ Each player stores one personal webhook; running the command again replaces it.
 ## Data storage
 
 `plugins/SmpShop/shops.db` (SQLite WAL) stores:
-- `shops` — registered shops and sales stats
-- `balances` & `balance_ledger` — player ore balances and idempotent API operations
-- `transactions` & `item_recovery` — purchase state machine (`PREPARED`, `COMPLETED`, `DELIVERED`, `ROLLED_BACK`) and recovery snapshots
-- `notifications` — undelivered offline sale totals
-- `social_links` & `link_codes` — Telegram account bindings
-- `discord_webhooks` — player Discord webhooks
+- `shops` - registered shops and sales stats
+- `balances` & `balance_ledger` - player ore balances and idempotent API operations
+- `transactions` & `item_recovery` - purchase state machine (`PREPARED`, `COMPLETED`, `DELIVERED`, `ROLLED_BACK`) and recovery snapshots
+- `notifications` - undelivered offline sale totals
+- `social_links` & `link_codes` - Telegram account bindings
+- `discord_webhooks` - player Discord webhooks
 
 ---
 
