@@ -101,12 +101,12 @@ final class TgBot {
 
     private void finishPoll(long curGen, HttpCli.Resp resp, Throwable err) {
         try {
+            if (curGen != gen.get()) {
+                return;
+            }
             if (err != null) {
                 warn("Ошибка опроса Telegram: " + err.getMessage());
                 backoff();
-                return;
-            }
-            if (curGen != gen.get()) {
                 return;
             }
             if (resp.status() / 100 != 2) {
