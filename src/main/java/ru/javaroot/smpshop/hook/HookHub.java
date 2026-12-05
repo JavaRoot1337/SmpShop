@@ -21,7 +21,7 @@ public final class HookHub {
     private final Map<UUID, String> webhookUrls = new ConcurrentHashMap<>();
     private final Map<UUID, DsHook> dsHooks = new ConcurrentHashMap<>();
     private volatile HttpCli http;
-    private TgBot tg;
+    private volatile TgBot tg;
 
     public HookHub(Logger log, LinkRepo links, WebhookRepo webhooks, CfgLoad cfgLoad) {
         this.log = log;
