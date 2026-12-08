@@ -1,1 +1,0 @@
-configure hikaricp mysql and softdepend apis
