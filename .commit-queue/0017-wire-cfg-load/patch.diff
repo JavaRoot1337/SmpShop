@@ -1,0 +1,41 @@
+diff --git a/src/main/java/ru/javaroot/smpshop/cfg/CfgLoad.java b/src/main/java/ru/javaroot/smpshop/cfg/CfgLoad.java
+index cf8eca8..4b56fbe 100644
+--- a/src/main/java/ru/javaroot/smpshop/cfg/CfgLoad.java
++++ b/src/main/java/ru/javaroot/smpshop/cfg/CfgLoad.java
+@@ -16,6 +16,7 @@ public final class CfgLoad {
+     private final Plugin plug;
+     private volatile Cfg cfg;
+     private volatile Msg msg;
++    private volatile CatCfg cats;
+ 
+     public CfgLoad(Plugin plug) {
+         this.plug = plug;
+@@ -29,10 +30,15 @@ public final class CfgLoad {
+         return msg;
+     }
+ 
++    public CatCfg cats() {
++        return cats;
++    }
++
+     public long load() {
+         long start = System.currentTimeMillis();
+         plug.saveDefaultConfig();
+         ensureResource("messages.yml");
++        ensureResource("categories.yml");
+ 
+         YamlConfiguration nextRawCfg = loadYaml(new File(plug.getDataFolder(), "config.yml"));
+         FileConfiguration defCfg = loadDefault("config.yml");
+@@ -48,8 +54,12 @@ public final class CfgLoad {
+         nextRawMsg.setDefaults(defMsg);
+         Msg nextMsg = Msg.from(nextRawMsg, defMsg);
+ 
++        YamlConfiguration nextRawCats = loadYaml(new File(plug.getDataFolder(), "categories.yml"));
++        CatCfg nextCats = CatCfg.from(nextRawCats);
++
+         cfg = nextCfg;
+         msg = nextMsg;
++        cats = nextCats;
+         return System.currentTimeMillis() - start;
+     }
+ 

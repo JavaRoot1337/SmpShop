@@ -1,0 +1,73 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+index 90dddb4..84ac1c0 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -10,7 +10,12 @@ val targetJava = 21
+ val paperApiVersion = property("paperApiVersion").toString()
+ val modernPaperApiVersion = property("modernPaperApiVersion").toString()
+ val sqliteVersion = property("sqliteVersion").toString()
++val hikariVersion = property("hikariVersion").toString()
++val mysqlVersion = property("mysqlVersion").toString()
+ val gsonVersion = property("gsonVersion").toString()
++val vaultApiVersion = property("vaultApiVersion").toString()
++val playerPointsVersion = property("playerPointsVersion").toString()
++val placeholderApiVersion = property("placeholderApiVersion").toString()
+ val junitVersion = property("junitVersion").toString()
+ 
+ val modernPaperApi = configurations.create("modernPaperApi") {
+@@ -31,19 +36,55 @@ val sqliteNativePlatforms = listOf(
+ repositories {
+     mavenCentral()
+     maven("https://repo.papermc.io/repository/maven-public/")
++    maven("https://repo.extendedclip.com/content/repositories/placeholderapi/")
++    maven("https://repo.rosewooddev.io/repository/public/")
++    maven("https://jitpack.io")
+ }
+ 
+ dependencies {
+     compileOnly("io.papermc.paper:paper-api:$paperApiVersion")
+     compileOnly("org.jetbrains:annotations:24.1.0")
++    compileOnly("com.github.MilkBowl:VaultAPI:$vaultApiVersion") {
++        isTransitive = false
++    }
++    compileOnly("org.black_ixx:playerpoints:$playerPointsVersion") {
++        isTransitive = false
++    }
++    compileOnly("me.clip:placeholderapi:$placeholderApiVersion") {
++        isTransitive = false
++    }
+     implementation("org.xerial:sqlite-jdbc:$sqliteVersion")
++    implementation("com.zaxxer:HikariCP:$hikariVersion") {
++        exclude(group = "org.slf4j")
++    }
++    implementation("com.mysql:mysql-connector-j:$mysqlVersion") {
++        exclude(group = "com.google.protobuf")
++    }
+     implementation("com.google.code.gson:gson:$gsonVersion")
+ 
+     modernPaperApi("io.papermc.paper:paper-api:$modernPaperApiVersion")
+     modernPaperApi("org.jetbrains:annotations:24.1.0")
++    modernPaperApi("com.github.MilkBowl:VaultAPI:$vaultApiVersion") {
++        isTransitive = false
++    }
++    modernPaperApi("org.black_ixx:playerpoints:$playerPointsVersion") {
++        isTransitive = false
++    }
++    modernPaperApi("me.clip:placeholderapi:$placeholderApiVersion") {
++        isTransitive = false
++    }
+ 
+     testImplementation("org.junit.jupiter:junit-jupiter:$junitVersion")
+     testImplementation("io.papermc.paper:paper-api:$paperApiVersion")
++    testImplementation("com.github.MilkBowl:VaultAPI:$vaultApiVersion") {
++        isTransitive = false
++    }
++    testImplementation("org.black_ixx:playerpoints:$playerPointsVersion") {
++        isTransitive = false
++    }
++    testImplementation("me.clip:placeholderapi:$placeholderApiVersion") {
++        isTransitive = false
++    }
+     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+ }
+ 

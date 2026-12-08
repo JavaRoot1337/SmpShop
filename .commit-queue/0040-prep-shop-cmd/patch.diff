@@ -1,0 +1,42 @@
+diff --git a/src/main/java/ru/javaroot/smpshop/cmd/ShopCmd.java b/src/main/java/ru/javaroot/smpshop/cmd/ShopCmd.java
+index f4bebf3..4ff7f82 100644
+--- a/src/main/java/ru/javaroot/smpshop/cmd/ShopCmd.java
++++ b/src/main/java/ru/javaroot/smpshop/cmd/ShopCmd.java
+@@ -68,15 +68,19 @@ public final class ShopCmd {
+     }
+ 
+     public void register(Commands cmds) {
+-        cmds.register(build().build(), "Управление магазинами на сундуках", List.of("shop"));
+-    }
+-
+-    private LiteralArgumentBuilder<CommandSourceStack> build() {
+-        return Commands.literal("smpshop")
++        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("smpshop")
+                 .requires(s -> s.getSender().hasPermission(PERM_USE))
+                 .executes(ctx -> help(ctx.getSource().getSender()))
+                 .then(Commands.literal("help").executes(ctx -> help(ctx.getSource().getSender())))
+-                .then(Commands.literal("set")
++                .then(Commands.literal("reload")
++                        .requires(s -> s.getSender().hasPermission(PERM_ADMIN_RELOAD))
++                        .executes(ctx -> reload(ctx.getSource().getSender())));
++        attachChestSubcommands(root);
++        cmds.register(root.build(), "Управление магазинами на сундуках", List.of("shop"));
++    }
++
++    void attachChestSubcommands(LiteralArgumentBuilder<CommandSourceStack> root) {
++        root.then(Commands.literal("set")
+                         .executes(ctx -> help(ctx.getSource().getSender()))
+                         .then(Commands.argument("price", IntegerArgumentType.integer())
+                                 .executes(ctx -> set(ctx.getSource().getSender(),
+@@ -108,10 +112,7 @@ public final class ShopCmd {
+                                 .then(Commands.literal("webhook")
+                                         .then(Commands.argument("url", StringArgumentType.greedyString())
+                                                 .executes(ctx -> linkDs(ctx.getSource().getSender(),
+-                                                        StringArgumentType.getString(ctx, "url")))))))
+-                .then(Commands.literal("reload")
+-                        .requires(s -> s.getSender().hasPermission(PERM_ADMIN_RELOAD))
+-                        .executes(ctx -> reload(ctx.getSource().getSender())));
++                                                        StringArgumentType.getString(ctx, "url")))))));
+     }
+ 
+     private int help(CommandSender snd) {

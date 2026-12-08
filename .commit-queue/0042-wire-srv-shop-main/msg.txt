@@ -1,0 +1,1 @@
+wire server shop services and commands in main

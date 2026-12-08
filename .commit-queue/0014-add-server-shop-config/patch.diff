@@ -1,0 +1,51 @@
+diff --git a/src/main/resources/config.yml b/src/main/resources/config.yml
+index 4c5f565..5cff103 100644
+--- a/src/main/resources/config.yml
++++ b/src/main/resources/config.yml
+@@ -26,6 +26,29 @@ storage:
+     pool-size: 6 # размер пула hikaricp
+     max-lifetime-minutes: 25
+ 
++# серверный магазин (/shop)
++server-shop:
++  enabled: true
++  economy: auto # auto, vault, playerpoints или ore
++  currency-symbol: "монет"
++  drop-on-full: false # false - отмена покупки, true - дроп остатка под ноги
++  click-cooldown-ms: 175 # защита от спам-кликов в меню (мс)
++  menu-size: 54 # размер меню (27, 36, 45 или 54)
++  decor:
++    enabled: true
++    material: GRAY_STAINED_GLASS_PANE
++    name: " "
++    border-only: true # true - рамка, false - все пустые слоты
++  dynamic-prices:
++    enabled: true
++    recovery-interval-seconds: 60 # интервал возврата к базовой цене
++    recovery-step-percent: 2.5 # шаг возврата в процентах
++    save-interval-seconds: 120 # автосохранение цен в бд
++  limits:
++    enabled: true
++    reset-hour: 0 # час сброса дневного лимита (0-23)
++    save-interval-seconds: 120 # автосохранение лимитов в бд
++
+ # звуки
+ sounds:
+   seller-sale:
+@@ -38,6 +61,16 @@ sounds:
+     sound: block.vault.insert_item_fail
+     volume: 1.0
+     pitch: 1.0
++  server-buy:
++    enabled: true
++    sound: entity.experience_orb.pickup
++    volume: 1.0
++    pitch: 1.2
++  server-sell:
++    enabled: true
++    sound: entity.player.levelup
++    volume: 1.0
++    pitch: 1.1
+ 
+ # уведомления в игре
+ notifications:

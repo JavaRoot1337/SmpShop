@@ -1,0 +1,30 @@
+diff --git a/src/main/java/ru/javaroot/smpshop/srv/ShopCat.java b/src/main/java/ru/javaroot/smpshop/srv/ShopCat.java
+new file mode 100644
+index 0000000..13e2e4a
+--- /dev/null
++++ b/src/main/java/ru/javaroot/smpshop/srv/ShopCat.java
+@@ -0,0 +1,24 @@
++package ru.javaroot.smpshop.srv;
++
++import org.bukkit.Material;
++
++import java.util.List;
++
++public record ShopCat(
++        String id,
++        int slot,
++        Material icon,
++        String title,
++        List<String> lore,
++        int menuSize,
++        List<ShopItem> items
++) {
++    public ShopCat {
++        lore = List.copyOf(lore);
++        items = List.copyOf(items);
++    }
++
++    public String permission() {
++        return "smpshop.category." + id;
++    }
++}

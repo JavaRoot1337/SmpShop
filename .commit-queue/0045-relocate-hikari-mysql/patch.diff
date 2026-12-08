@@ -1,0 +1,13 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+index 84ac1c0..da527b1 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -139,6 +139,8 @@ tasks {
+         duplicatesStrategy = DuplicatesStrategy.INCLUDE
+         mergeServiceFiles()
+         relocate("com.google.gson", "ru.javaroot.smpshop.libs.gson")
++        relocate("com.zaxxer.hikari", "ru.javaroot.smpshop.libs.hikari")
++        relocate("com.mysql", "ru.javaroot.smpshop.libs.mysql")
+         eachFile {
+             if (path.startsWith("org/sqlite/native/")
+                 && sqliteNativePlatforms.none { platform ->

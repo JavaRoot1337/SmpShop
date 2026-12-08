@@ -1,0 +1,98 @@
+diff --git a/README.md b/README.md
+index 4654b03..1abd0b4 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ # SmpShop
+ 
+-Chest-based player shops for Paper and Folia `1.21-26.3`.
++Chest-based player shops and server shop for Paper and Folia `1.21 - 26.3`.
+ 
+ ## Compatibility
+ 
+@@ -16,51 +16,63 @@ Chest-based player shops for Paper and Folia `1.21-26.3`.
+ gradle clean check build
+ ```
+ 
+-Output JAR: `build/libs/SmpShop-2.0.2.jar`.
++Output JAR: `build/libs/SmpShop-2.1.0.jar`.
+ 
+-## Currency
++## Currencies
+ 
+-Accepted materials: `DIAMOND_ORE` and `DEEPSLATE_DIAMOND_ORE` (combined as `АР`).
++- **Chest shops:** `DIAMOND_ORE` and `DEEPSLATE_DIAMOND_ORE` (combined as `АР`).
++- **Server shop (`/shop`):** `Vault`, `PlayerPoints`, or `ore` balance (`server-shop.economy`).
+ 
+ ## Commands
+ 
+-Main command: `/smpshop` (alias: `/shop`). Player-only except `/smpshop reload`.
+-
+ | Command | Action | Permission |
+ | --- | --- | --- |
++| `/shop` | Open server shop categories | `smpshop.use` |
++| `/shop <category>` | Open specific category directly | `smpshop.use`, `smpshop.category.<id>` |
++| `/shop resetlimits <player>` | Reset player's daily limits | `smpshop.use`, `smpshop.admin.resetlimits` |
+ | `/smpshop` or `/smpshop help` | Show help | `smpshop.use` |
+-| `/smpshop set <price>` | Start creating a shop on right-clicked chest | `smpshop.use` |
++| `/smpshop set <price>` | Create chest shop on right-click | `smpshop.use` |
+ | `/smpshop balance` | Open ore balance menu | `smpshop.use`, `smpshop.balance` |
+-| `/smpshop list` | Open your shop list | `smpshop.use` |
+-| `/smpshop list <player>` | Open another player's shop list | `smpshop.use`, `smpshop.admin.list` |
+-| `/smpshop delete` | Start removing your shop | `smpshop.use` |
+-| `/smpshop remove` | Start removing any shop | `smpshop.use`, `smpshop.admin.remove` |
+-| `/smpshop link tg` | Issue Telegram link code or bot URL | `smpshop.use`, `smpshop.link` |
+-| `/smpshop link ds webhook <url>` | Save personal Discord webhook | `smpshop.use`, `smpshop.link` |
+-| `/smpshop reload` | Reload `config.yml` and `messages.yml` | `smpshop.use`, `smpshop.admin.reload` |
++| `/smpshop list [player]` | Open shop list | `smpshop.use`, `smpshop.admin.list` |
++| `/smpshop delete` | Remove your chest shop | `smpshop.use` |
++| `/smpshop remove` | Remove any chest shop | `smpshop.use`, `smpshop.admin.remove` |
++| `/smpshop link tg` | Link Telegram | `smpshop.use`, `smpshop.link` |
++| `/smpshop link ds webhook <url>` | Save Discord webhook | `smpshop.use`, `smpshop.link` |
++| `/smpshop reload` or `/shop reload` | Reload configs | `smpshop.use`, `smpshop.admin.reload` |
+ 
+ ## Permissions
+ 
+ | Permission | Purpose | Default |
+ | --- | --- | --- |
+-| `smpshop.use` | Base `/smpshop` access | all |
+-| `smpshop.balance` | Open balance menu | all |
++| `smpshop.use` | Base `/shop` and `/smpshop` access | all |
++| `smpshop.balance` | Open ore balance menu | all |
+ | `smpshop.link` | Link Telegram and Discord | all |
+-| `smpshop.plus` | Increased shop limit (`plus-max-per-player`) | op |
+-| `smpshop.admin.list` | View other players' shops | op |
+-| `smpshop.admin.remove` | Remove any shop | op |
++| `smpshop.category.<id>` | Access to server shop category | all |
++| `smpshop.bypass.limits` | Bypass daily and global limits | op |
++| `smpshop.plus` | Increased chest shop limit | op |
++| `smpshop.admin.list` | View other players' chest shops | op |
++| `smpshop.admin.remove` | Remove any chest shop | op |
++| `smpshop.admin.resetlimits` | Reset player limits | op |
+ | `smpshop.admin.reload` | Reload configuration | op |
+ 
++## Placeholders
++
++Requires `PlaceholderAPI`:
++- `%smpshop_spent%` / `%smpshop_spent_short%` - total spent in server shop
++- `%smpshop_earned%` / `%smpshop_earned_short%` - total earned in server shop
++- `%smpshop_top_item%` - most traded server shop item
++
+ ## Configuration & storage
+ 
+ Files in `plugins/SmpShop/`:
+-- `config.yml` - price bounds (`shop.min-price`-`max-price`), player limits, menu size (`36`/`54`), SQLite settings, sounds, offline join notifications, Telegram/Discord integration settings
+-- `messages.yml` - in-game messages, GUI labels, Telegram/Discord templates, item names (`&` and `&#FFFFFF` colors, `%var%` placeholders)
+-- `shops.db` - SQLite WAL database (`shops`, `balances`, `transactions`, `item_recovery`, `notifications`, `social_links`, `link_codes`, `discord_webhooks`)
++- `config.yml` - chest shop bounds, `storage` (SQLite WAL / MySQL via HikariCP), `server-shop` (economy, dynamic prices, limits, decor), sounds, notifications, Telegram/Discord
++- `categories.yml` - server shop categories, custom items, base/min/max prices, daily/global limits
++- `messages.yml` - in-game messages, GUI labels, Telegram/Discord templates, item names (`&` and `&#FFFFFF`, `%var%`)
++- `shops.db` / MySQL - chest shops (`shops`, `balances`, `transactions`, `item_recovery`, `notifications`, `social_links`, `link_codes`, `discord_webhooks`) and server shop (`srv_shop_logs`, `srv_shop_limits`, `srv_shop_prices`)
+ 
+ ## Documentation
+ 
+-- [Usage guide](guide.md) - mechanics, protection, balance, commands, config, storage
++- [Usage guide](guide.md) - chest shops, server shop, dynamic prices, limits, storage
+ - [API guide](api.md) - Java API, events, threading contract
+ - [Changelog](CHANGELOG.md)
+ 

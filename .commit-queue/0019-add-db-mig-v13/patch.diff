@@ -1,0 +1,82 @@
+diff --git a/src/main/java/ru/javaroot/smpshop/db/DbMig.java b/src/main/java/ru/javaroot/smpshop/db/DbMig.java
+index 013add9..26f5966 100644
+--- a/src/main/java/ru/javaroot/smpshop/db/DbMig.java
++++ b/src/main/java/ru/javaroot/smpshop/db/DbMig.java
+@@ -8,7 +8,7 @@ import java.sql.SQLException;
+ import java.sql.Statement;
+ 
+ final class DbMig {
+-    private static final int LATEST = 12;
++    private static final int LATEST = 13;
+ 
+     void apply(Connection c, Path dbFile) throws SQLException {
+         try (Statement st = c.createStatement()) {
+@@ -42,6 +42,35 @@ final class DbMig {
+         }
+     }
+ 
++    static void applySrvMysql(Connection c) throws SQLException {
++        try (Statement st = c.createStatement()) {
++            st.executeUpdate("CREATE TABLE IF NOT EXISTS srv_shop_logs ("
++                    + "id BIGINT PRIMARY KEY AUTO_INCREMENT,"
++                    + "player_uuid VARCHAR(36) NOT NULL,"
++                    + "player_name VARCHAR(32) NOT NULL,"
++                    + "item_key VARCHAR(128) NOT NULL,"
++                    + "action VARCHAR(16) NOT NULL,"
++                    + "amount INT NOT NULL,"
++                    + "total_price DOUBLE NOT NULL,"
++                    + "created_at BIGINT NOT NULL,"
++                    + "INDEX idx_srv_logs_player (player_uuid, created_at),"
++                    + "INDEX idx_srv_logs_item (item_key))");
++            st.executeUpdate("CREATE TABLE IF NOT EXISTS srv_shop_limits ("
++                    + "scope_key VARCHAR(64) NOT NULL,"
++                    + "item_key VARCHAR(128) NOT NULL,"
++                    + "reset_day BIGINT NOT NULL,"
++                    + "bought INT NOT NULL DEFAULT 0,"
++                    + "sold INT NOT NULL DEFAULT 0,"
++                    + "updated_at BIGINT NOT NULL,"
++                    + "PRIMARY KEY (scope_key, item_key))");
++            st.executeUpdate("CREATE TABLE IF NOT EXISTS srv_shop_prices ("
++                    + "item_key VARCHAR(128) PRIMARY KEY,"
++                    + "buy_price DOUBLE NOT NULL,"
++                    + "sell_price DOUBLE NOT NULL,"
++                    + "updated_at BIGINT NOT NULL)");
++        }
++    }
++
+     private int currentVersion(Connection c) throws SQLException {
+         try (PreparedStatement ps = c.prepareStatement("SELECT COALESCE(MAX(version), 0) FROM schema_migrations");
+              ResultSet rs = ps.executeQuery()) {
+@@ -97,6 +126,32 @@ final class DbMig {
+                     st.executeUpdate("UPDATE transactions SET state = 'ROLLED_BACK', rolled_back_at = created_at WHERE state = 'PREPARED' AND (transaction_key IS NULL OR item_snapshot IS NULL)");
+                 }
+                 case 12 -> st.executeUpdate("ALTER TABLE transactions ADD COLUMN escrowed INTEGER NOT NULL DEFAULT 0");
++                case 13 -> {
++                    st.executeUpdate("CREATE TABLE IF NOT EXISTS srv_shop_logs ("
++                            + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
++                            + "player_uuid TEXT NOT NULL,"
++                            + "player_name TEXT NOT NULL,"
++                            + "item_key TEXT NOT NULL,"
++                            + "action TEXT NOT NULL,"
++                            + "amount INTEGER NOT NULL,"
++                            + "total_price REAL NOT NULL,"
++                            + "created_at INTEGER NOT NULL)");
++                    st.executeUpdate("CREATE INDEX IF NOT EXISTS idx_srv_logs_player ON srv_shop_logs(player_uuid, created_at)");
++                    st.executeUpdate("CREATE INDEX IF NOT EXISTS idx_srv_logs_item ON srv_shop_logs(item_key)");
++                    st.executeUpdate("CREATE TABLE IF NOT EXISTS srv_shop_limits ("
++                            + "scope_key TEXT NOT NULL,"
++                            + "item_key TEXT NOT NULL,"
++                            + "reset_day INTEGER NOT NULL,"
++                            + "bought INTEGER NOT NULL DEFAULT 0,"
++                            + "sold INTEGER NOT NULL DEFAULT 0,"
++                            + "updated_at INTEGER NOT NULL,"
++                            + "PRIMARY KEY(scope_key, item_key))");
++                    st.executeUpdate("CREATE TABLE IF NOT EXISTS srv_shop_prices ("
++                            + "item_key TEXT PRIMARY KEY,"
++                            + "buy_price REAL NOT NULL,"
++                            + "sell_price REAL NOT NULL,"
++                            + "updated_at INTEGER NOT NULL)");
++                }
+                 default -> throw new SQLException("Неизвестная миграция БД: " + version);
+             }
+         }

@@ -1,0 +1,38 @@
+diff --git a/guide.md b/guide.md
+index 4547ba5..68d0616 100644
+--- a/guide.md
++++ b/guide.md
+@@ -1,6 +1,6 @@
+ # SmpShop Guide
+ 
+-Full usage, mechanics, commands, configuration, and storage reference for `SmpShop 2.0.2`.
++Full usage, mechanics, commands, configuration, and storage reference for `SmpShop 2.1.0`.
+ 
+ ## Navigation
+ 
+@@ -152,13 +152,24 @@ Each player stores one personal webhook; running the command again replaces it.
+ 
+ ## Data storage
+ 
+-`plugins/SmpShop/shops.db` (SQLite WAL) stores:
++`plugins/SmpShop/shops.db` (SQLite WAL via HikariCP, plus optional MySQL for server shop tables) stores:
+ - `shops` - registered shops and sales stats
+ - `balances` & `balance_ledger` - player ore balances and idempotent API operations
+ - `transactions` & `item_recovery` - purchase state machine (`PREPARED`, `COMPLETED`, `DELIVERED`, `ROLLED_BACK`) and recovery snapshots
+ - `notifications` - undelivered offline sale totals
+ - `social_links` & `link_codes` - Telegram account bindings
+ - `discord_webhooks` - player Discord webhooks
++- `srv_shop_logs` - server shop buy/sell audit log
++- `srv_shop_limits` - daily player and global item limits
++- `srv_shop_prices` - persisted dynamic prices
++
++## Server shop (`/shop`)
++
++1. Configure `server-shop` in `config.yml` and items in `categories.yml`.
++2. Run `/shop` to open categories or `/shop <category>` (`smpshop.category.<id>`).
++3. Left-click buys `1`, Shift-Left-click opens the quantity menu (`1`, `8`, `16`, `32`, `64`), Right-click sells `1`, Shift-Right-click sells all matching items.
++4. Dynamic prices shift on buy/sell within `[min-price, max-price]` and recover periodically toward base prices.
++5. Daily and global limits reset automatically at `server-shop.limits.reset-hour` or via `/shop resetlimits <player>`.
+ 
+ ---
+ 

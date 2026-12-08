@@ -1,0 +1,1 @@
+add inventory space and price calculation helper

@@ -1,0 +1,1 @@
+add server shop settings and sounds to config

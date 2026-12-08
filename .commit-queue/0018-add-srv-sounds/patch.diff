@@ -1,0 +1,21 @@
+diff --git a/src/main/java/ru/javaroot/smpshop/plat/SoundSvc.java b/src/main/java/ru/javaroot/smpshop/plat/SoundSvc.java
+index f5de838..26c83a7 100644
+--- a/src/main/java/ru/javaroot/smpshop/plat/SoundSvc.java
++++ b/src/main/java/ru/javaroot/smpshop/plat/SoundSvc.java
+@@ -34,6 +34,16 @@ public final class SoundSvc {
+         play(p, s);
+     }
+ 
++    public void serverBuy(Player p) {
++        Cfg.SoundCfg s = cfgSup.get().srvCfg().buySound();
++        play(p, s);
++    }
++
++    public void serverSell(Player p) {
++        Cfg.SoundCfg s = cfgSup.get().srvCfg().sellSound();
++        play(p, s);
++    }
++
+     public void reload() {
+         warned.clear();
+     }

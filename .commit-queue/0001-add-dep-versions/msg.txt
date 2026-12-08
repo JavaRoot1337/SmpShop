@@ -1,0 +1,1 @@
+add dependency versions to gradle properties

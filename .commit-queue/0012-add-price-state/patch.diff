@@ -1,0 +1,15 @@
+diff --git a/src/main/java/ru/javaroot/smpshop/srv/PriceState.java b/src/main/java/ru/javaroot/smpshop/srv/PriceState.java
+new file mode 100644
+index 0000000..690179b
+--- /dev/null
++++ b/src/main/java/ru/javaroot/smpshop/srv/PriceState.java
+@@ -0,0 +1,9 @@
++package ru.javaroot.smpshop.srv;
++
++public record PriceState(
++        String itemKey,
++        double buyPrice,
++        double sellPrice,
++        long updatedAt
++) {
++}

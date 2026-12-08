@@ -1,0 +1,1 @@
+add safe menu anti dupe event listener

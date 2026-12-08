@@ -1,0 +1,17 @@
+diff --git a/src/main/java/ru/javaroot/smpshop/gui/SafeMenu.java b/src/main/java/ru/javaroot/smpshop/gui/SafeMenu.java
+new file mode 100644
+index 0000000..17bb097
+--- /dev/null
++++ b/src/main/java/ru/javaroot/smpshop/gui/SafeMenu.java
+@@ -0,0 +1,11 @@
++package ru.javaroot.smpshop.gui;
++
++import org.bukkit.entity.Player;
++import org.bukkit.event.inventory.InventoryClickEvent;
++
++public abstract class SafeMenu extends MenuHolder {
++    public abstract void onClick(Player p, InventoryClickEvent event);
++
++    public void onClose(Player p) {
++    }
++}

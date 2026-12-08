@@ -1,0 +1,1 @@
+add default server shop categories config

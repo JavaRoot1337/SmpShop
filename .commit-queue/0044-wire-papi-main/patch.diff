@@ -1,0 +1,56 @@
+diff --git a/src/main/java/ru/javaroot/SmpShop.java b/src/main/java/ru/javaroot/SmpShop.java
+index 08ed384..7e39414 100644
+--- a/src/main/java/ru/javaroot/SmpShop.java
++++ b/src/main/java/ru/javaroot/SmpShop.java
+@@ -29,6 +29,7 @@ import ru.javaroot.smpshop.gui.ListGui;
+ import ru.javaroot.smpshop.gui.QtyGui;
+ import ru.javaroot.smpshop.gui.SafeMenuList;
+ import ru.javaroot.smpshop.hook.HookHub;
++import ru.javaroot.smpshop.hook.PapiHook;
+ import ru.javaroot.smpshop.hook.econ.EconSvc;
+ import ru.javaroot.smpshop.list.InteractList;
+ import ru.javaroot.smpshop.list.ProtectList;
+@@ -72,6 +73,7 @@ public final class SmpShop extends JavaPlugin {
+     private LimitSvc limitSvc;
+     private StatsSvc statsSvc;
+     private SafeMenuList safeMenuList;
++    private PapiHook papiHook;
+     private volatile boolean ready;
+     private volatile boolean stopping;
+     private long generation;
+@@ -162,6 +164,10 @@ public final class SmpShop extends JavaPlugin {
+             ApiProvider.unregister();
+             getServer().getServicesManager().unregisterAll(this);
+         }
++        if (papiHook != null) {
++            papiHook.unregister();
++            papiHook = null;
++        }
+         if (trade != null) {
+             trade.stopInput();
+         }
+@@ -226,6 +232,7 @@ public final class SmpShop extends JavaPlugin {
+                             hooks.loadWebhooks(data.webhooks());
+                             protectList.audit(data.shops());
+                             econ.init();
++                            registerPapi();
+                             trade.recover().whenComplete((ignored, err) -> {
+                                 if (err == null) {
+                                     loaded.complete(null);
+@@ -266,6 +273,16 @@ public final class SmpShop extends JavaPlugin {
+                 });
+     }
+ 
++    private void registerPapi() {
++        if (!getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
++            return;
++        }
++        if (papiHook == null) {
++            papiHook = new PapiHook(this, cfgLoad, statsSvc);
++            papiHook.register();
++        }
++    }
++
+     private long reloadAll() {
+         long ms = cfgLoad.load();
+         sounds.reload();

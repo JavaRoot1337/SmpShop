@@ -1,0 +1,1 @@
+add shop command with categories and resetlimits

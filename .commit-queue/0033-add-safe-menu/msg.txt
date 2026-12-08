@@ -1,0 +1,1 @@
+add safe menu base inventory holder

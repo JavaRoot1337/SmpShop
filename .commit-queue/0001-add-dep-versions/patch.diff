@@ -1,0 +1,15 @@
+diff --git a/gradle.properties b/gradle.properties
+index 8d7523e..caf151f 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -2,5 +2,10 @@ org.gradle.jvmargs=-Xmx2G
+ paperApiVersion=1.21.11-R0.1-SNAPSHOT
+ modernPaperApiVersion=26.2.build.121-stable
+ sqliteVersion=3.53.1.0
++hikariVersion=7.1.0
++mysqlVersion=9.7.0
+ gsonVersion=2.14.0
++vaultApiVersion=1.7.1
++playerPointsVersion=3.3.5
++placeholderApiVersion=2.12.3
+ junitVersion=5.13.4

@@ -1,0 +1,22 @@
+diff --git a/src/main/java/ru/javaroot/smpshop/hook/econ/EconHook.java b/src/main/java/ru/javaroot/smpshop/hook/econ/EconHook.java
+new file mode 100644
+index 0000000..eaebb0d
+--- /dev/null
++++ b/src/main/java/ru/javaroot/smpshop/hook/econ/EconHook.java
+@@ -0,0 +1,16 @@
++package ru.javaroot.smpshop.hook.econ;
++
++import java.util.UUID;
++import java.util.concurrent.CompletableFuture;
++
++public interface EconHook {
++    String name();
++
++    CompletableFuture<Double> balance(UUID playerId);
++
++    CompletableFuture<Boolean> has(UUID playerId, double amount);
++
++    CompletableFuture<Boolean> withdraw(UUID playerId, double amount);
++
++    CompletableFuture<Boolean> deposit(UUID playerId, double amount);
++}

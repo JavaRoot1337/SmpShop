@@ -1,0 +1,1 @@
+add mysql and server shop config records

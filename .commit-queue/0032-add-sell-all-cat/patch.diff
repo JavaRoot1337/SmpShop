@@ -1,0 +1,112 @@
+diff --git a/src/main/java/ru/javaroot/smpshop/srv/SrvTradeSvc.java b/src/main/java/ru/javaroot/smpshop/srv/SrvTradeSvc.java
+index 7f3fd4b..a209ff9 100644
+--- a/src/main/java/ru/javaroot/smpshop/srv/SrvTradeSvc.java
++++ b/src/main/java/ru/javaroot/smpshop/srv/SrvTradeSvc.java
+@@ -215,6 +215,107 @@ public final class SrvTradeSvc {
+         });
+     }
+ 
++    public void sellAllCategory(Player p, ShopCat cat, Runnable onComplete) {
++        Cfg.SrvCfg srv = cfgLoad.cfg().srvCfg();
++        Msg msg = cfgLoad.msg();
++        if (!srv.enabled()) {
++            msg.send(p, "srv-disabled");
++            return;
++        }
++        if (!econ.available()) {
++            msg.send(p, "srv-economy-missing");
++            return;
++        }
++        UUID id = p.getUniqueId();
++        if (!busy.add(id)) {
++            msg.send(p, "srv-trade-busy");
++            return;
++        }
++        boolean bypass = p.hasPermission(PERM_BYPASS_LIMITS);
++        List<SoldBatch> batches = new java.util.ArrayList<>();
++        double totalMoney = 0.0;
++        int totalItems = 0;
++
++        for (ShopItem item : cat.items()) {
++            if (!item.canSell()) {
++                continue;
++            }
++            int available = InvCheck.countMatching(p.getInventory(), item.template());
++            if (available < 1) {
++                continue;
++            }
++            int remLimit = limits.remainingSell(id, item, bypass);
++            int qty = Math.min(available, remLimit);
++            if (qty < 1 || !limits.tryConsumeSell(id, item, qty, bypass)) {
++                continue;
++            }
++            List<ItemStack> removed = InvCheck.removeMatching(p.getInventory(), item.template(), qty);
++            int actual = removed.stream().mapToInt(ItemStack::getAmount).sum();
++            if (actual != qty) {
++                restoreItems(p, removed);
++                limits.rollbackSell(id, item, qty, bypass);
++                continue;
++            }
++            double sum = priceSvc.sellTotal(item, qty);
++            batches.add(new SoldBatch(item, qty, sum, removed));
++            totalMoney += sum;
++            totalItems += qty;
++        }
++
++        if (batches.isEmpty() || totalItems < 1) {
++            busy.remove(id);
++            msg.send(p, "srv-no-items");
++            return;
++        }
++
++        double finalMoney = Math.round(totalMoney * 100.0) / 100.0;
++        int finalItems = totalItems;
++        econ.deposit(id, finalMoney).whenComplete((paid, err) -> {
++            if (err != null || !Boolean.TRUE.equals(paid)) {
++                for (SoldBatch b : batches) {
++                    limits.rollbackSell(id, b.item(), b.qty(), bypass);
++                }
++                exec.entity(p, () -> {
++                    for (SoldBatch b : batches) {
++                        restoreItems(p, b.removed());
++                    }
++                    busy.remove(id);
++                    msg.send(p, "srv-economy-missing");
++                }, () -> busy.remove(id));
++                return;
++            }
++            long now = System.currentTimeMillis();
++            for (SoldBatch b : batches) {
++                priceSvc.onSell(b.item(), b.qty());
++                stats.recordSell(id, b.item().key(), b.qty(), b.sum());
++                repo.logTrade(id, p.getName(), b.item().key(), "SELL", b.qty(), b.sum(), now)
++                        .exceptionally(logErr -> {
++                            log.log(Level.WARNING, "Не удалось записать продажу в БД", logErr);
++                            return null;
++                        });
++            }
++            busy.remove(id);
++            exec.entity(p, () -> {
++                if (!p.isOnline()) {
++                    return;
++                }
++                Map<String, Object> vars = Map.of(
++                        "amount", finalItems,
++                        "price", NumFmt.full(finalMoney),
++                        "currency", srv.currencySymbol()
++                );
++                msg.send(p, "srv-sell-all-ok", vars);
++                sounds.serverSell(p);
++                if (onComplete != null) {
++                    onComplete.run();
++                }
++            });
++        });
++    }
++
++    private record SoldBatch(ShopItem item, int qty, double sum, List<ItemStack> removed) {
++    }
++
+     private void sendFeedback(Player p, ShopItem item, int qty, double total, boolean buy) {
+         Cfg.SrvCfg srv = cfgLoad.cfg().srvCfg();
+         Msg msg = cfgLoad.msg();

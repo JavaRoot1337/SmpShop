@@ -1,0 +1,1 @@
+register placeholderapi hook on plugin enable

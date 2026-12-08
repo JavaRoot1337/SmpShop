@@ -1,0 +1,1 @@
+relocate hikari and mysql packages in shadowjar

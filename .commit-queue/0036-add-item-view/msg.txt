@@ -1,0 +1,1 @@
+render dynamic prices and limits in item lore

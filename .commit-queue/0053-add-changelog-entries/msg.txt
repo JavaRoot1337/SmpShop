@@ -1,0 +1,1 @@
+add 2.1.0 feature entries to changelog
