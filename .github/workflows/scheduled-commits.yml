@@ -23,10 +23,9 @@ jobs:
           fetch-depth: 1
 
       - name: Apply next queued commit
+        id: queue
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-          PREV_REPO: "JavaChats"
-          PREV_BRANCH: "main"
         run: |
           set -euo pipefail
 
@@ -41,21 +40,11 @@ jobs:
             exit 0
           fi
 
-          if [ -n "${PREV_REPO:-}" ]; then
-            TMP_PREV=$(mktemp -d)
-            trap 'rm -rf -- "${TMP_PREV}"' EXIT
-            git clone --quiet --depth=1 --filter=blob:none --no-checkout --branch "${PREV_BRANCH}" "https://github.com/JavaRoot1337/${PREV_REPO}.git" "${TMP_PREV}"
-            PREV_PENDING=$(git -C "${TMP_PREV}" ls-tree --name-only -d HEAD .commit-queue/ | grep -E '^\.commit-queue/[^.]' || true)
-            if [ -n "${PREV_PENDING}" ]; then
-              echo "Previous repo ${PREV_REPO} (${PREV_BRANCH}) still has queued commits, waiting."
-              exit 0
-            fi
-          fi
-
           git config user.name "JavaRoot"
           git config user.email "timvova2009@mail.ru"
 
           COMMITTED=0
+          RELEASE_TAG=""
           while true; do
             NEXT_DIR=$(find .commit-queue -mindepth 1 -maxdepth 1 -type d ! -name '.*' | LC_ALL=C sort | head -n 1 || true)
             if [ -z "${NEXT_DIR}" ]; then
@@ -87,6 +76,11 @@ jobs:
             if [ -z "${COMMIT_MSG}" ]; then
               echo "Empty commit message in ${NEXT_DIR}/msg.txt" >&2
               exit 1
+            fi
+
+            ITEM_TAG=""
+            if [ -s "${NEXT_DIR}/tag.txt" ]; then
+              ITEM_TAG=$(sed '/^[[:space:]]*$/d' "${NEXT_DIR}/tag.txt" | head -n 1 | tr -d '\r')
             fi
 
             if [ -s "${NEXT_DIR}/patch.diff" ]; then
@@ -122,8 +116,60 @@ jobs:
             GIT_AUTHOR_DATE="${COMMIT_DATE}" GIT_COMMITTER_DATE="${COMMIT_DATE}" \
               git commit -m "${COMMIT_MSG}"
             COMMITTED=$((COMMITTED + 1))
+
+            if [ -n "${ITEM_TAG}" ]; then
+              RELEASE_TAG="${ITEM_TAG}"
+            fi
           done
 
           if [ "${COMMITTED}" -gt 0 ]; then
             git push origin "HEAD:${DEFAULT_BRANCH}"
+          fi
+
+          if [ -n "${RELEASE_TAG}" ]; then
+            git tag -f "${RELEASE_TAG}"
+            git push origin "refs/tags/${RELEASE_TAG}"
+            echo "release_tag=${RELEASE_TAG}" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Setup Java 21
+        if: steps.queue.outputs.release_tag != ''
+        uses: actions/setup-java@v4
+        continue-on-error: true
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Java 25
+        if: steps.queue.outputs.release_tag != ''
+        uses: actions/setup-java@v4
+        continue-on-error: true
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Setup Gradle
+        if: steps.queue.outputs.release_tag != ''
+        uses: gradle/actions/setup-gradle@v4
+        continue-on-error: true
+        with:
+          gradle-version: '9.9.0'
+
+      - name: Build release JAR
+        if: steps.queue.outputs.release_tag != ''
+        continue-on-error: true
+        run: gradle check build --no-daemon
+
+      - name: Publish GitHub Release
+        if: steps.queue.outputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.queue.outputs.release_tag }}
+        run: |
+          set -euo pipefail
+          TITLE="SmpShop ${RELEASE_TAG#v}"
+          if ls build/libs/*.jar 1>/dev/null 2>&1; then
+            gh release create "${RELEASE_TAG}" build/libs/*.jar --title "${TITLE}" --notes-file CHANGELOG.md
+          else
+            gh release create "${RELEASE_TAG}" --title "${TITLE}" --notes-file CHANGELOG.md
           fi
