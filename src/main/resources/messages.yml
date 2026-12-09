@@ -12,6 +12,8 @@ help: |
   &b/smpshop link tg &8- &7пᴘиʙязᴀᴛь ᴛᴇʟᴇɢʀᴀᴍ
   &b/smpshop link ds webhook <url> &8- &7ᴄᴏxᴘᴀʜиᴛь ᴅɪsᴄᴏʀᴅ ᴡᴇʙʜᴏᴏᴋ
   &b/smpshop reload &8- &7пᴇᴘᴇзᴀгᴘʏзиᴛь ᴋᴏʜфиг
+  &b/shop [ᴋᴀᴛᴇгᴏᴘия] &8- &7ᴏᴛᴋᴘыᴛь ᴍᴀгᴀзиʜ ᴄᴇᴘʙᴇᴘᴀ
+  &b/shop resetlimits <игᴘᴏᴋ> &8- &7ᴄбᴘᴏᴄиᴛь лиᴍиᴛы игᴘᴏᴋᴀ
 price-invalid: "&cцᴇʜᴀ дᴏлжʜᴀ быᴛь цᴇлыᴍ чиᴄлᴏᴍ."
 price-range: "&cцᴇʜᴀ дᴏлжʜᴀ быᴛь ᴏᴛ &b%min% &cдᴏ &b%max%&c."
 shop-limit: "&cдᴏᴄᴛигʜʏᴛ лиᴍиᴛ ᴍᴀгᴀзиʜᴏʙ: &b%limit%&c."

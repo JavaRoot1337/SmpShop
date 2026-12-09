@@ -1,1 +1,0 @@
-add shop command lines to help message
