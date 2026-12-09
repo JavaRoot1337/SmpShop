@@ -1,0 +1,311 @@
+# главное меню категорий
+menu:
+  title: "&8Магазин сервера"
+  size: 45 # 27, 36, 45 или 54
+  filler: GRAY_STAINED_GLASS_PANE
+  filler-name: " "
+
+# категории товаров (право доступа: smpshop.category.<id>)
+categories:
+  blocks:
+    slot: 11
+    icon: GRASS_BLOCK
+    name: "&aБлоки и стройка"
+    lore:
+      - "&7Дерево, камень и стекло"
+      - "&bЛКМ &7- открыть"
+    menu-size: 54
+    items:
+      oak_log:
+        material: OAK_LOG
+        amount: 16
+        buy-price: 64
+        sell-price: 24
+        min-price: 32
+        max-price: 160
+        demand-step: 1.5
+        daily-buy-limit: 1280
+        daily-sell-limit: 2560
+      cobblestone:
+        material: COBBLESTONE
+        amount: 64
+        buy-price: 32
+        sell-price: 10
+        min-price: 16
+        max-price: 96
+        demand-step: 1.0
+        daily-buy-limit: 4096
+        daily-sell-limit: 8192
+      deepslate:
+        material: DEEPSLATE
+        amount: 64
+        buy-price: 48
+        sell-price: 14
+        min-price: 24
+        max-price: 128
+        demand-step: 1.0
+      glass:
+        material: GLASS
+        amount: 32
+        buy-price: 50
+        sell-price: 18
+        min-price: 25
+        max-price: 140
+        demand-step: 1.2
+      stone_bricks:
+        material: STONE_BRICKS
+        amount: 32
+        buy-price: 44
+        sell-price: 15
+        min-price: 22
+        max-price: 120
+        demand-step: 1.2
+      quartz_block:
+        material: QUARTZ_BLOCK
+        amount: 16
+        buy-price: 160
+        sell-price: 60
+        min-price: 80
+        max-price: 420
+        demand-step: 2.0
+      obsidian:
+        material: OBSIDIAN
+        amount: 8
+        buy-price: 240
+        sell-price: 90
+        min-price: 120
+        max-price: 600
+        demand-step: 2.5
+        daily-buy-limit: 256
+
+  ores:
+    slot: 13
+    icon: DIAMOND
+    name: "&bРуды и ресурсы"
+    lore:
+      - "&7Слитки, уголь и самоцветы"
+      - "&bЛКМ &7- открыть"
+    menu-size: 54
+    items:
+      coal:
+        material: COAL
+        amount: 16
+        buy-price: 48
+        sell-price: 16
+        min-price: 24
+        max-price: 120
+        demand-step: 1.5
+      iron_ingot:
+        material: IRON_INGOT
+        amount: 8
+        buy-price: 120
+        sell-price: 45
+        min-price: 60
+        max-price: 300
+        demand-step: 2.0
+        daily-sell-limit: 1024
+      gold_ingot:
+        material: GOLD_INGOT
+        amount: 8
+        buy-price: 160
+        sell-price: 60
+        min-price: 80
+        max-price: 400
+        demand-step: 2.0
+      redstone:
+        material: REDSTONE
+        amount: 16
+        buy-price: 80
+        sell-price: 28
+        min-price: 40
+        max-price: 200
+        demand-step: 1.5
+      lapis_lazuli:
+        material: LAPIS_LAZULI
+        amount: 16
+        buy-price: 90
+        sell-price: 30
+        min-price: 45
+        max-price: 220
+        demand-step: 1.5
+      diamond:
+        material: DIAMOND
+        amount: 1
+        buy-price: 250
+        sell-price: 100
+        min-price: 150
+        max-price: 750
+        demand-step: 3.0
+        daily-buy-limit: 128
+        daily-sell-limit: 256
+        global-buy-limit: 2500
+      emerald:
+        material: EMERALD
+        amount: 1
+        buy-price: 120
+        sell-price: 40
+        min-price: 60
+        max-price: 360
+        demand-step: 2.5
+
+  food:
+    slot: 15
+    icon: GOLDEN_APPLE
+    name: "&eЕда и фермы"
+    lore:
+      - "&7Провизия, семена и тростник"
+      - "&bЛКМ &7- открыть"
+    menu-size: 54
+    items:
+      bread:
+        material: BREAD
+        amount: 16
+        buy-price: 36
+        sell-price: 12
+        min-price: 18
+        max-price: 90
+        demand-step: 1.0
+      cooked_beef:
+        material: COOKED_BEEF
+        amount: 16
+        buy-price: 64
+        sell-price: 24
+        min-price: 32
+        max-price: 160
+        demand-step: 1.5
+      golden_carrot:
+        material: GOLDEN_CARROT
+        amount: 8
+        buy-price: 140
+        sell-price: 50
+        min-price: 70
+        max-price: 320
+        demand-step: 2.0
+      golden_apple:
+        material: GOLDEN_APPLE
+        amount: 1
+        buy-price: 320
+        sell-price: 120
+        min-price: 180
+        max-price: 850
+        demand-step: 3.0
+        daily-buy-limit: 64
+      sugar_cane:
+        material: SUGAR_CANE
+        amount: 16
+        buy-price: 40
+        sell-price: 14
+        min-price: 20
+        max-price: 100
+        demand-step: 1.0
+      carrot:
+        material: CARROT
+        amount: 16
+        buy-price: 32
+        sell-price: 10
+        min-price: 16
+        max-price: 80
+        demand-step: 1.0
+
+  gear:
+    slot: 29
+    icon: DIAMOND_SWORD
+    name: "&cСнаряжение"
+    lore:
+      - "&7Оружие, броня и инструменты"
+      - "&bЛКМ &7- открыть"
+    menu-size: 54
+    items:
+      miner_pickaxe:
+        material: DIAMOND_PICKAXE
+        amount: 1
+        name: "&bКирка шахтёра"
+        lore:
+          - "&7Крепкая кирка для глубоких шахт"
+        enchants:
+          efficiency: 3
+          unbreaking: 2
+        custom-model-data: 101
+        buy-price: 950
+        sell-price: -1
+        min-price: 700
+        max-price: 2000
+        demand-step: 4.0
+        daily-buy-limit: 8
+      warrior_sword:
+        material: DIAMOND_SWORD
+        amount: 1
+        name: "&cКлинок стража"
+        lore:
+          - "&7Заточен на ближний бой"
+        enchants:
+          sharpness: 3
+          unbreaking: 2
+        custom-model-data: 102
+        buy-price: 850
+        sell-price: -1
+        min-price: 600
+        max-price: 1800
+        demand-step: 4.0
+        daily-buy-limit: 8
+      shield:
+        material: SHIELD
+        amount: 1
+        buy-price: 120
+        sell-price: 30
+        min-price: 60
+        max-price: 300
+        demand-step: 1.5
+
+  misc:
+    slot: 33
+    icon: ENDER_PEARL
+    name: "&dРазное"
+    lore:
+      - "&7Жемчуг, порох, опыт и тотемы"
+      - "&bЛКМ &7- открыть"
+    menu-size: 54
+    items:
+      ender_pearl:
+        material: ENDER_PEARL
+        amount: 4
+        buy-price: 180
+        sell-price: 60
+        min-price: 90
+        max-price: 450
+        demand-step: 2.5
+        daily-buy-limit: 128
+      blaze_rod:
+        material: BLAZE_ROD
+        amount: 4
+        buy-price: 220
+        sell-price: 80
+        min-price: 110
+        max-price: 520
+        demand-step: 2.5
+      gunpowder:
+        material: GUNPOWDER
+        amount: 16
+        buy-price: 110
+        sell-price: 36
+        min-price: 55
+        max-price: 280
+        demand-step: 1.5
+      experience_bottle:
+        material: EXPERIENCE_BOTTLE
+        amount: 8
+        buy-price: 260
+        sell-price: -1
+        min-price: 150
+        max-price: 650
+        demand-step: 3.0
+      totem_of_undying:
+        material: TOTEM_OF_UNDYING
+        amount: 1
+        buy-price: 2500
+        sell-price: 800
+        min-price: 1500
+        max-price: 6000
+        demand-step: 5.0
+        daily-buy-limit: 4
+        global-buy-limit: 100
