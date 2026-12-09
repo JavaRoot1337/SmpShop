@@ -16,9 +16,23 @@ import java.util.function.Consumer;
 public final class Exec {
     private final Plugin plug;
     private final Set<ScheduledTask> tasks = ConcurrentHashMap.newKeySet();
+    private final boolean folia = detectFolia();
 
     public Exec(Plugin plug) {
         this.plug = plug;
+    }
+
+    public boolean isFolia() {
+        return folia;
+    }
+
+    private static boolean detectFolia() {
+        try {
+            Class.forName("io.papermc.paper.threadedregions.RegionizedServer");
+            return true;
+        } catch (ClassNotFoundException ignored) {
+            return false;
+        }
     }
 
     public Result global(Runnable task) {

@@ -1,1 +1,0 @@
-add folia runtime detection helper in exec
