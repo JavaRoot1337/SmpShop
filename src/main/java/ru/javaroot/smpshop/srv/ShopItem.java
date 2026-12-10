@@ -35,7 +35,7 @@ public record ShopItem(
     }
 
     public ItemStack template() {
-        return new ItemStack(material, amount);
+        return ItemParse.buildStack(this);
     }
 
     public boolean canBuy() {
