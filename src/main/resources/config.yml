@@ -12,9 +12,19 @@ shop:
 
 # база данных
 storage:
+  type: sqlite # тип бд: sqlite или mysql
   sqlite-file: shops.db # файл sqlite
   transaction-timeout-seconds: 10 # busy_timeout (сек)
   shutdown-timeout-seconds: 10 # ожидание закрытия при остановке (сек)
+  mysql:
+    host: localhost
+    port: 3306
+    database: smpshop
+    user: root
+    password: ""
+    use-ssl: false
+    pool-size: 6 # размер пула hikaricp
+    max-lifetime-minutes: 25
 
 # звуки
 sounds:

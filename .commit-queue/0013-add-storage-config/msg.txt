@@ -1,1 +1,0 @@
-add mysql pool settings to config
