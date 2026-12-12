@@ -34,6 +34,16 @@ public final class SoundSvc {
         play(p, s);
     }
 
+    public void serverBuy(Player p) {
+        Cfg.SoundCfg s = cfgSup.get().srvCfg().buySound();
+        play(p, s);
+    }
+
+    public void serverSell(Player p) {
+        Cfg.SoundCfg s = cfgSup.get().srvCfg().sellSound();
+        play(p, s);
+    }
+
     public void reload() {
         warned.clear();
     }
