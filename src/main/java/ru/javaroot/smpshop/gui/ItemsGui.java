@@ -30,6 +30,7 @@ public final class ItemsGui {
     private final LimitSvc limits;
     private final SrvTradeSvc trade;
     private final CatGui catGui;
+    private QtyGui qtyGui;
 
     public ItemsGui(CfgLoad cfgLoad, Exec exec, PriceSvc priceSvc, LimitSvc limits,
                     SrvTradeSvc trade, CatGui catGui) {
@@ -39,6 +40,10 @@ public final class ItemsGui {
         this.limits = limits;
         this.trade = trade;
         this.catGui = catGui;
+    }
+
+    public void bindQtyGui(QtyGui qtyGui) {
+        this.qtyGui = qtyGui;
     }
 
     public void open(Player p, ShopCat cat, int page) {
@@ -147,6 +152,12 @@ public final class ItemsGui {
                 return;
             }
             ClickType click = event.getClick();
+            if (click == ClickType.SHIFT_LEFT) {
+                if (qtyGui != null) {
+                    qtyGui.open(p, cat, page, item);
+                }
+                return;
+            }
             if (click == ClickType.LEFT) {
                 trade.buy(p, item, 1, () -> refreshIfOpen(p));
                 return;
