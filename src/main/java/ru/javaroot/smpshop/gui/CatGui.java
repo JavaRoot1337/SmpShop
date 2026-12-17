@@ -21,10 +21,15 @@ import java.util.Map;
 public final class CatGui {
     private final CfgLoad cfgLoad;
     private final Exec exec;
+    private ItemsGui itemsGui;
 
     public CatGui(CfgLoad cfgLoad, Exec exec) {
         this.cfgLoad = cfgLoad;
         this.exec = exec;
+    }
+
+    public void bindItemsGui(ItemsGui itemsGui) {
+        this.itemsGui = itemsGui;
     }
 
     public void open(Player p) {
@@ -79,7 +84,9 @@ public final class CatGui {
                 cfgLoad.msg().send(p, "srv-category-no-perm", Map.of("category", cat.id()));
                 return;
             }
-            cfgLoad.msg().send(p, "loading");
+            if (itemsGui != null) {
+                itemsGui.open(p, cat, 0);
+            }
         }
     }
 }
