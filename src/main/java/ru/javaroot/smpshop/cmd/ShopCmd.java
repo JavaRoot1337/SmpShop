@@ -67,16 +67,25 @@ public final class ShopCmd {
         this.reloadAct = reloadAct;
     }
 
-    public void register(Commands cmds) {
+    public void register(Commands cmds, SrvShopCmd srvCmd) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("smpshop")
                 .requires(s -> s.getSender().hasPermission(PERM_USE))
                 .executes(ctx -> help(ctx.getSource().getSender()))
                 .then(Commands.literal("help").executes(ctx -> help(ctx.getSource().getSender())))
                 .then(Commands.literal("reload")
                         .requires(s -> s.getSender().hasPermission(PERM_ADMIN_RELOAD))
-                        .executes(ctx -> reload(ctx.getSource().getSender())));
+                        .executes(ctx -> reload(ctx.getSource().getSender())))
+                .then(Commands.literal("resetlimits")
+                        .requires(s -> s.getSender().hasPermission(SrvShopCmd.PERM_RESET_LIMITS))
+                        .then(Commands.argument("player", StringArgumentType.word())
+                                .suggests((ctx, b) -> {
+                                    suggestPlayers(b);
+                                    return b.buildFuture();
+                                })
+                                .executes(ctx -> srvCmd.resetLimits(ctx.getSource().getSender(),
+                                        StringArgumentType.getString(ctx, "player")))));
         attachChestSubcommands(root);
-        cmds.register(root.build(), "Управление магазинами на сундуках", List.of("shop"));
+        cmds.register(root.build(), "Управление магазинами на сундуках", List.of());
     }
 
     void attachChestSubcommands(LiteralArgumentBuilder<CommandSourceStack> root) {
