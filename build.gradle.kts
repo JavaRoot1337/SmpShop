@@ -139,6 +139,8 @@ tasks {
         duplicatesStrategy = DuplicatesStrategy.INCLUDE
         mergeServiceFiles()
         relocate("com.google.gson", "ru.javaroot.smpshop.libs.gson")
+        relocate("com.zaxxer.hikari", "ru.javaroot.smpshop.libs.hikari")
+        relocate("com.mysql", "ru.javaroot.smpshop.libs.mysql")
         eachFile {
             if (path.startsWith("org/sqlite/native/")
                 && sqliteNativePlatforms.none { platform ->
