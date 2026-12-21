@@ -1,1 +1,0 @@
-update jar version in russian api docs
